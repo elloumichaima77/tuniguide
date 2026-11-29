@@ -18,21 +18,38 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> open(Widget screen) async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
-    if (mounted) setState(() {}); // rafraîchit les favoris au retour
+    if (mounted) setState(() {});
   }
 
   void preview(Destination d) {
     showModalBottomSheet(
       context: context,
-      builder: (_) => Padding(
-        padding: const EdgeInsets.all(24),
-        child: Text('${d.name}\n${d.description}'),
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (_) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: Image.asset(d.image, height: 180, fit: BoxFit.cover),
+              ),
+              const SizedBox(height: 12),
+              Text(d.name, style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 4),
+              Text(d.description),
+            ],
+          ),
+        ),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final categories = ['Tous', ...destinations.map((d) => d.category).toSet()];
     final results = destinations.where((d) {
       return (category == 'Tous' || d.category == category) &&
           d.name.toLowerCase().contains(search.toLowerCase());
@@ -40,53 +57,85 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('TuniGuide'),
+        title: const Text('TuniGuide',
+            style: TextStyle(fontWeight: FontWeight.bold)),
         actions: [
           IconButton(
+            tooltip: 'Favoris',
             icon: const Icon(Icons.favorite),
             onPressed: () => open(const FavoritesScreen()),
           ),
         ],
       ),
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            child: Text('Où voulez-vous aller ?',
+                style: Theme.of(context).textTheme.headlineSmall),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: TextField(
-              decoration: const InputDecoration(
-                labelText: 'Rechercher',
-                prefixIcon: Icon(Icons.search),
+              decoration: InputDecoration(
+                hintText: 'Rechercher une destination',
+                prefixIcon: const Icon(Icons.search),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(30),
+                  borderSide: BorderSide.none,
+                ),
               ),
               onChanged: (value) => setState(() => search = value),
             ),
           ),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final c in ['Tous', 'Histoire', 'Mer', 'Désert'])
-                ChoiceChip(
-                  label: Text(c),
-                  selected: category == c,
-                  onSelected: (_) => setState(() => category = c),
-                ),
-            ],
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
+              children: [
+                for (final c in categories)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(c),
+                      selected: category == c,
+                      onSelected: (_) => setState(() => category = c),
+                    ),
+                  ),
+              ],
+            ),
           ),
           Expanded(
-            child: GridView.builder(
-              padding: const EdgeInsets.all(12),
-              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 220,
-                childAspectRatio: 0.8,
-              ),
-              itemCount: results.length,
-              itemBuilder: (context, index) {
-                final d = results[index];
-                return DestinationCard(
-                  destination: d,
-                  onTap: () => open(DetailScreen(destination: d)),
-                  onDoubleTap: () =>
-                      setState(() => d.isFavorite = !d.isFavorite),
-                  onLongPress: () => preview(d),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // Au démarrage, la largeur peut être nulle un instant.
+                if (constraints.maxWidth <= 24) return const SizedBox.shrink();
+                if (results.isEmpty) {
+                  return const Center(
+                      child: Text('Aucune destination trouvée'));
+                }
+                return GridView.builder(
+                  padding: const EdgeInsets.all(12),
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 220,
+                    childAspectRatio: 0.75,
+                    crossAxisSpacing: 4,
+                    mainAxisSpacing: 4,
+                  ),
+                  itemCount: results.length,
+                  itemBuilder: (context, index) {
+                    final d = results[index];
+                    return DestinationCard(
+                      destination: d,
+                      onTap: () => open(DetailScreen(destination: d)),
+                      onDoubleTap: () =>
+                          setState(() => d.isFavorite = !d.isFavorite),
+                      onLongPress: () => preview(d),
+                    );
+                  },
                 );
               },
             ),

@@ -11,7 +11,10 @@ class TuniGuideApp extends StatelessWidget {
     return MaterialApp(
       title: 'TuniGuide',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0077B6)),
+        scaffoldBackgroundColor: const Color(0xFFF5F8FB),
+      ),
       home: const HomeScreen(),
     );
   }
