@@ -38,28 +38,55 @@ class _ReviewScreenState extends State<ReviewScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Text('Votre commentaire',
+              style: Theme.of(context)
+                  .textTheme
+                  .titleMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
+          const SizedBox(height: 8),
           TextField(
             controller: controller,
-            decoration:
-                InputDecoration(labelText: 'Commentaire', errorText: error),
-          ),
-          RadioGroup<int>(
-            groupValue: rating,
-            onChanged: (value) => setState(() => rating = value!),
-            child: const Column(
-              children: [
-                RadioListTile<int>(value: 1, title: Text('Moyen')),
-                RadioListTile<int>(value: 2, title: Text('Bien')),
-                RadioListTile<int>(value: 3, title: Text('Excellent')),
-              ],
+            maxLines: 3,
+            decoration: InputDecoration(
+              hintText: 'Racontez votre visite…',
+              errorText: error,
             ),
           ),
-          CheckboxListTile(
-            title: const Text('Je recommande'),
-            value: recommended,
-            onChanged: (value) => setState(() => recommended = value ?? false),
+          const SizedBox(height: 20),
+          Text('Votre note',
+              style: Theme.of(context)
+                  .textTheme
+                  .titleMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
+          const SizedBox(height: 8),
+          Card(
+            child: RadioGroup<int>(
+              groupValue: rating,
+              onChanged: (value) => setState(() => rating = value!),
+              child: const Column(
+                children: [
+                  RadioListTile<int>(value: 1, title: Text('Moyen')),
+                  RadioListTile<int>(value: 2, title: Text('Bien')),
+                  RadioListTile<int>(value: 3, title: Text('Excellent')),
+                ],
+              ),
+            ),
           ),
-          ElevatedButton(onPressed: submit, child: const Text('Envoyer')),
+          const SizedBox(height: 8),
+          Card(
+            child: CheckboxListTile(
+              title: const Text('Je recommande'),
+              value: recommended,
+              onChanged: (value) =>
+                  setState(() => recommended = value ?? false),
+            ),
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton.icon(
+            onPressed: submit,
+            icon: const Icon(Icons.send),
+            label: const Text('Envoyer'),
+          ),
           TextButton(
               onPressed: () => Navigator.pop(context),
               child: const Text('Annuler')),

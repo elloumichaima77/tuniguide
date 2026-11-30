@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/destination.dart';
+import '../theme/app_theme.dart';
+import 'category_badge.dart';
 
 class DestinationCard extends StatelessWidget {
   final Destination destination;
@@ -18,7 +20,7 @@ class DestinationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 3,
+      elevation: 2,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Stack(
@@ -33,7 +35,8 @@ class DestinationCard extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.center,
                 end: Alignment.bottomCenter,
-                colors: [Colors.transparent, Colors.black87],
+                colors: [Colors.transparent, Color(0xDD0A2A3C)],
+                stops: [0.4, 1.0],
               ),
             ),
           ),
@@ -42,6 +45,7 @@ class DestinationCard extends StatelessWidget {
             right: 12,
             bottom: 12,
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
@@ -54,10 +58,8 @@ class DestinationCard extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                Text(
-                  destination.category,
-                  style: const TextStyle(color: Colors.white70),
-                ),
+                const SizedBox(height: 6),
+                CategoryBadge(category: destination.category),
               ],
             ),
           ),
@@ -65,10 +67,12 @@ class DestinationCard extends StatelessWidget {
             top: 10,
             right: 10,
             child: CircleAvatar(
-              backgroundColor: Colors.white,
+              radius: 18,
+              backgroundColor: Colors.white.withValues(alpha: 0.92),
               child: Icon(
                 destination.isFavorite ? Icons.favorite : Icons.favorite_border,
-                color: Colors.red,
+                size: 20,
+                color: AppColors.heart,
               ),
             ),
           ),
