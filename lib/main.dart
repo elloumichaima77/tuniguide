@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
+import 'theme/app_theme.dart';
 
 void main() => runApp(const TuniGuideApp());
 
@@ -11,10 +12,7 @@ class TuniGuideApp extends StatelessWidget {
     return MaterialApp(
       title: 'TuniGuide',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0077B6)),
-        scaffoldBackgroundColor: const Color(0xFFF5F8FB),
-      ),
+      theme: buildAppTheme(),
       home: const HomeScreen(),
     );
   }
