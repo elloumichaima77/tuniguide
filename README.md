@@ -84,9 +84,4 @@ flutter analyze
 
 ## Auteurs
 
-- Chaima elloumi ([@elloumichaima77](https://github.com/elloumichaima77))
-- Kmar Hakim
-
-## Crédits
-
-Photos des destinations : voir les sources dans le rapport du projet.
+Chaima elloumi et Kmar Hakim Groupe 4 3LIG
