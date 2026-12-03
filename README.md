@@ -85,3 +85,9 @@ flutter analyze
 ## Auteurs
 
 Chaima elloumi et Kmar Hakim Groupe 4 3LIG
+## Lancement
+Ce dépôt contient `lib/`, `assets/` et `pubspec.yaml`. Après le clonage :
+
+    flutter create --project-name tuniguide .
+    flutter pub get
+    flutter run
