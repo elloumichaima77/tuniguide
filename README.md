@@ -72,9 +72,12 @@ assets/
 ```bash
 git clone https://github.com/elloumichaima77/tuniguide.git
 cd tuniguide
+flutter create --project-name tuniguide .   # régénère android/, ios/… (non inclus dans le dépôt)
 flutter pub get
 flutter run
 ```
+
+> Le dépôt ne contient que `lib/`, `assets/` et `pubspec.yaml` : la commande `flutter create` recrée les dossiers de plateforme sans modifier le code.
 
 Pour vérifier le code :
 
@@ -84,10 +87,4 @@ flutter analyze
 
 ## Auteurs
 
-Chaima elloumi et Kmar Hakim Groupe 4 3LIG
-## Lancement
-Ce dépôt contient `lib/`, `assets/` et `pubspec.yaml`. Après le clonage :
-
-    flutter create --project-name tuniguide .
-    flutter pub get
-    flutter run
+Chaima Elloumi et Kmar Hakim – Groupe 4, 3LIG
