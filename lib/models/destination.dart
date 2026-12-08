@@ -1,21 +1,14 @@
-class Review {
-  final String comment;
-  final int rating;
-  final bool recommended;
-
-  Review({required this.comment, required this.rating, required this.recommended});
-}
-
+import 'review.dart';
+/// Un lieu touristique affiché dans l'application.
 class Destination {
   final String name;
-  final String category;
+  final String category; // Histoire, Mer ou Désert
   final String description;
-  final String image;
+  final String image; // chemin de l'image dans assets/images/
   final double latitude;
   final double longitude;
-  bool isFavorite = false;
-  final List<Review> reviews = [];
-
+  bool isFavorite = false; // modifiable : pas final
+  final List<Review> reviews = []; // la liste est final, son contenu change
   Destination({
     required this.name,
     required this.category,

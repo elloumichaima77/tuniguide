@@ -5,7 +5,7 @@ import '../models/destination.dart';
 import '../theme/app_theme.dart';
 import '../widgets/category_badge.dart';
 import 'review_screen.dart';
-
+import '../models/review.dart';
 class DetailScreen extends StatefulWidget {
   final Destination destination;
   const DetailScreen({super.key, required this.destination});

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/destination.dart';
-
+import '../models/review.dart';
 class ReviewScreen extends StatefulWidget {
   final Destination destination;
   const ReviewScreen({super.key, required this.destination});
