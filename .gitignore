@@ -47,12 +47,11 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Dossiers de plateforme (régénérés par flutter create)
+# Dossiers de plateforme (rï¿½gï¿½nï¿½rï¿½s par flutter create)
 /android/
 /ios/
 /linux/
 /macos/
 /windows/
 /web/
-/test/
 .metadata
