@@ -6,6 +6,7 @@ import '../models/review.dart';
 import '../theme/app_theme.dart';
 import '../widgets/action_button.dart';
 import '../widgets/category_badge.dart';
+import '../widgets/review_tile.dart';
 import 'review_screen.dart';
 
 class DetailScreen extends StatefulWidget {
@@ -120,39 +121,7 @@ class _DetailScreenState extends State<DetailScreen> {
           const SizedBox(height: 8),
           if (d.reviews.isEmpty)
             const Text('Aucun avis pour le moment. Soyez le premier !'),
-          for (final r in d.reviews)
-            Card(
-              margin: const EdgeInsets.symmetric(vertical: 4),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        for (var i = 1; i <= 3; i++)
-                          Icon(
-                            i <= r.rating ? Icons.star : Icons.star_border,
-                            color: AppColors.accent,
-                            size: 20,
-                          ),
-                        const Spacer(),
-                        if (r.recommended)
-                          const Text(
-                            'Recommandé',
-                            style: TextStyle(
-                              color: AppColors.success,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    Text(r.comment),
-                  ],
-                ),
-              ),
-            ),
+          for (final r in d.reviews) ReviewTile(review: r),
         ],
       ),
     );
