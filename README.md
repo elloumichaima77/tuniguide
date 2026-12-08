@@ -48,9 +48,17 @@ lib/
 │   ├── detail_screen.dart       # Fiche d'une destination
 │   ├── review_screen.dart       # Formulaire d'avis
 │   └── favorites_screen.dart    # Liste des favoris
+├── models/
+│ ├── destination.dart           # Modèle Destination
+│ └── review.dart                # Modèle Review (avis)
+...
 └── widgets/
-    ├── destination_card.dart    # Carte de destination (gestes)
-    └── category_badge.dart      # Pastille de catégorie
+    ├── destination_card.dart    # Carte de destination (GestureDetector)
+    ├── category_badge.dart      # Pastille de catégorie
+    ├── action_button.dart       # Bouton rond Favori / Carte / Partager
+    └── review_tile.dart         # Affichage d'un avis
+test/
+└── widget_test.dart             # Tests de l'accueil
 assets/
 └── images/                      # Photos des destinations
 ```
