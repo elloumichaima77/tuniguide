@@ -146,46 +146,41 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           Expanded(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                // Au démarrage, la largeur peut être nulle un instant.
-                if (constraints.maxWidth <= 24) return const SizedBox.shrink();
-                if (results.isEmpty) {
-                  return const Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.search_off,
-                            size: 64, color: AppColors.primary),
-                        SizedBox(height: 12),
-                        Text('Aucune destination trouvée'),
-                      ],
-                    ),
-                  );
-                }
-                return GridView.builder(
-                  padding: const EdgeInsets.all(12),
-                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: 220,
-                    childAspectRatio: 0.78,
-                    crossAxisSpacing: 6,
-                    mainAxisSpacing: 6,
-                  ),
-                  itemCount: results.length,
-                  itemBuilder: (context, index) {
-                    final d = results[index];
-                    return DestinationCard(
-                      destination: d,
-                      onTap: () => open(DetailScreen(destination: d)),
-                      onDoubleTap: () =>
-                          setState(() => d.isFavorite = !d.isFavorite),
-                      onLongPress: () => preview(d),
-                    );
-                  },
-                );
-              },
+            child: results.isEmpty
+            ? const Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.search_off,
+                       size: 64, color: AppColors.primary),
+                  SizedBox(height: 12),
+                  Text('Aucune destination trouvée'),
+                ],
+              ),
+            )
+          : GridView.builder(
+            padding: const EdgeInsets.all(12),
+            // Toujours 2 colonnes : plus simple que la largeur maximale.
+            gridDelegate:
+            const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              childAspectRatio: 0.78,
+              crossAxisSpacing: 6,
+              mainAxisSpacing: 6,
             ),
+            itemCount: results.length,
+            itemBuilder: (context, index) {
+              final d = results[index];
+              return DestinationCard(
+                destination: d,
+                onTap: () => open(DetailScreen(destination: d)),
+                onDoubleTap: () =>
+                setState(() => d.isFavorite = !d.isFavorite),
+                onLongPress: () => preview(d),
+              );
+            },
           ),
+        ),
         ],
       ),
     );
