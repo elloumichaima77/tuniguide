@@ -55,3 +55,8 @@ app.*.map.json
 /windows/
 /web/
 .metadata
+
+/test/
+.mailmap
+analysis_options.yaml
+pubspec.lock
