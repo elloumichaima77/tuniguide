@@ -63,8 +63,6 @@ lib/
     ├── category_badge.dart      # Pastille de catégorie
     ├── action_button.dart       # Bouton rond Favori / Carte / Partager
     └── review_tile.dart         # Affichage d'un avis
-test/
-└── widget_test.dart             # Tests de l'accueil et de la recherche
 assets/
 └── images/                      # Photos des destinations
 docs/                            # Livrables PDF et captures d'écran
@@ -93,13 +91,12 @@ flutter pub get
 flutter run
 ```
 
-> Le dépôt ne contient que `lib/`, `assets/`, `test/` et `pubspec.yaml` : la commande `flutter create` recrée les dossiers de plateforme sans modifier le code existant.
+> Le dépôt contient `lib/`, `assets/`, `pubspec.yaml`, ce README et les livrables dans `docs/` : la commande `flutter create` recrée les dossiers de plateforme sans modifier le code existant.
 
 Pour vérifier le code :
 
 ```bash
 flutter analyze
-flutter test
 ```
 
 ## Répartition du travail
